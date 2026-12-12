@@ -159,6 +159,9 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.12;color:var(--navy);margin:10px
 .contact .lead2{margin:0 auto 30px}
 .reveal-big{background:none;border:0;cursor:pointer;font:inherit;font-size:32px;font-weight:800;color:var(--yellow);display:block;margin:0 auto 26px;text-decoration:none}
 .contact .ctas{justify-content:center}
+#email{scroll-margin-top:45vh}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,100%{transform:scale(1)}30%{transform:scale(1.08);text-shadow:0 0 24px rgba(255,194,26,.8)}}
 
 footer{background:#04122f;color:#aebbdc;padding:64px 0 32px;font-size:14.5px}
 .fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
@@ -217,7 +220,7 @@ footer a:hover{color:#fff}
     <li><a href="#industries">Industries</a></li>
     <li><a href="#packages">Packages</a></li>
   </ul>
-  <a class="btn y" href="#contact">Start a project</a>
+  <a class="btn y" href="#email">Start a project</a>
 </div></header>
 
 <main id="top">
@@ -226,7 +229,7 @@ footer a:hover{color:#fff}
     <span class="tag">Full-service digital house · Kuala Lumpur</span>
     <h1>Your growth. Our strategy. <em>Limitless impact.</em></h1>
     <p class="lead">SRS handles content, social media, influencers, radio, TV and print, paid advertising, personal branding and web technology in one place. Every channel tells the same story, and every ringgit can be accounted for.</p>
-    <div class="ctas"><a class="btn y" href="#contact">Talk to our team</a><a class="btn o" href="#services">Explore our services</a></div>
+    <div class="ctas"><a class="btn y" href="#email">Talk to our team</a><a class="btn o" href="#services">Explore our services</a></div>
   </div>
   <div class="board" aria-label="What SRS does">
     <div class="tile"><svg class="i"><use href="#i-chat"/></svg><b>Social &amp; Content</b><span>Planned, produced, posted</span></div>
@@ -334,7 +337,7 @@ footer a:hover{color:#fff}
       <ul class="checks"><li>Custom website or microsite</li><li>Content written from your brief</li><li>Branded to your logo &amp; colours</li><li>Mobile &amp; desktop responsive</li><li>Search and AI-ready structure</li><li>Optional live chat</li></ul>
       <div class="price"><b>RM999</b><small>one flat fee, all-inclusive</small></div>
       <p style="font-size:14.5px;margin-bottom:20px">Optional hosting + a dedicated domain: +RM199 per site. Larger corporate platforms are quoted per project.</p>
-      <a class="btn b" href="#contact">Get my website</a>
+      <a class="btn b" href="#email">Get my website</a>
     </div>
     <div class="tcard ar rv">
       <h3>WebAR for hospitality</h3>
@@ -404,7 +407,7 @@ footer a:hover{color:#fff}
   <div class="eyebrow">Let's talk</div>
   <h2>Let's build your brand together.</h2>
   <p class="lead2">Send us your logo, colours and a short brief, or just tell us what you want to grow. We'll come back with a plan and a clear quotation.</p>
-  <button type="button" class="reveal-big js-reveal">Click to show our email</button>
+  <button type="button" id="email" class="reveal-big js-reveal">Click to show our email</button>
   <div class="ctas"><a class="btn y js-mail" href="#contact"><svg class="i" style="width:20px;height:20px"><use href="#i-mail"/></svg>Email us</a></div>
 </div></section>
 </main>
@@ -434,8 +437,13 @@ footer a:hover{color:#fff}
   document.querySelectorAll(".js-reveal").forEach(function(el){
     el.addEventListener("click",function(){
       var l=document.createElement("a");
-      l.href="mailto:"+a(); l.textContent=a(); l.className=el.classList.contains("reveal-big")?"reveal-big":"";
+      l.href="mailto:"+a(); l.textContent=a(); if(el.id){l.id=el.id;} l.className=el.classList.contains("reveal-big")?"reveal-big":"";
       el.replaceWith(l);
+    });
+  });
+  document.querySelectorAll('a[href="#email"]').forEach(function(el){
+    el.addEventListener("click",function(){
+      setTimeout(function(){var t=document.querySelector(".contact .reveal-big");if(t){t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");}},500);
     });
   });
   var els=document.querySelectorAll(".rv");
